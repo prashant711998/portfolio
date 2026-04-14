@@ -130,7 +130,7 @@ This project is open source and available under the MIT License.
 - **Email**: prashant711998@gmail.com
 - **LinkedIn**: [linkedin.com/in/-prashant-agrahari](https://www.linkedin.com/in/-prashant-agrahari/)
 - **GitHub**: [github.com/prashant711998](https://github.com/prashant711998)
-- **Phone**: +91 9696785599
+- 
 
 ## 🙏 Acknowledgments
 
