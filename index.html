@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prashant Agrahari - AI Prompt Specialist</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0A1628;
+            --secondary: #1A2942;
+            --accent: #00D9FF;
+            --accent-warm: #FF6B35;
+            --text: #E8F1F5;
+            --text-dim: #8BA4B8;
+            --highlight: #FFE66D;
+            --gradient-1: linear-gradient(135deg, #0A1628 0%, #1A2942 100%);
+            --gradient-accent: linear-gradient(135deg, #00D9FF 0%, #0066FF 100%);
+            --gradient-warm: linear-gradient(135deg, #FF6B35 0%, #FF8C42 100%);
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--primary);
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .bg-animation::before,
+        .bg-animation::after {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.15;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .bg-animation::before {
+            background: var(--accent);
+            top: -100px;
+            right: -100px;
+            animation-delay: 0s;
+        }
+
+        .bg-animation::after {
+            background: var(--accent-warm);
+            bottom: -100px;
+            left: -100px;
+            animation-delay: 5s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(100px, -50px) rotate(120deg); }
+            66% { transform: translate(-50px, 100px) rotate(240deg); }
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Header */
+        header {
+            padding: 2rem 0;
+            position: sticky;
+            top: 0;
+            background: rgba(10, 22, 40, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+            border-bottom: 1px solid rgba(0, 217, 255, 0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: var(--gradient-accent);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-dim);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 8rem 0 6rem;
+            position: relative;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            letter-spacing: -2px;
+        }
+
+        .hero-text .gradient-text {
+            background: var(--gradient-accent);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-text .subtitle {
+            font-size: 1.5rem;
+            color: var(--text-dim);
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .hero-text .description {
+            font-size: 1.1rem;
+            color: var(--text-dim);
+            margin-bottom: 3rem;
+            line-height: 1.8;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--gradient-accent);
+            color: var(--primary);
+            box-shadow: 0 10px 30px rgba(0, 217, 255, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px rgba(0, 217, 255, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--accent);
+            border: 2px solid var(--accent);
+        }
+
+        .btn-secondary:hover {
+            background: var(--accent);
+            color: var(--primary);
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .stat-card {
+            background: var(--secondary);
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid rgba(0, 217, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 217, 255, 0.2);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: var(--gradient-accent);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--text-dim);
+            font-size: 0.95rem;
+        }
+
+        /* Skills Section */
+        .skills-section {
+            padding: 6rem 0;
+            background: rgba(26, 41, 66, 0.3);
+        }
+
+        .section-title {
+            font-size: 3rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 1rem;
+            letter-spacing: -1px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-dim);
+            font-size: 1.2rem;
+            margin-bottom: 4rem;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-card {
+            background: var(--secondary);
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid rgba(0, 217, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .skill-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-5px);
+        }
+
+        .skill-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-accent);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .skill-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .skill-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .skill-tag {
+            background: rgba(0, 217, 255, 0.1);
+            color: var(--accent);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        /* Projects Section */
+        .projects-section {
+            padding: 6rem 0;
+        }
+
+        .projects-grid {
+            display: grid;
+            gap: 3rem;
+        }
+
+        .project-card {
+            background: var(--secondary);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(0, 217, 255, 0.1);
+            transition: all 0.4s ease;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 400px;
+        }
+
+        .project-card:hover {
+            border-color: var(--accent);
+            box-shadow: 0 20px 60px rgba(0, 217, 255, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .project-visual {
+            background: var(--gradient-accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-visual::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+        }
+
+        .project-content {
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .project-number {
+            font-family: 'Courier Prime', monospace;
+            color: var(--accent);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .project-title {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            letter-spacing: -1px;
+        }
+
+        .project-description {
+            color: var(--text-dim);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .tech-tag {
+            background: rgba(255, 107, 53, 0.1);
+            color: var(--accent-warm);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .project-link {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .project-link:hover {
+            gap: 1rem;
+        }
+
+        /* Experience Section */
+        .experience-section {
+            padding: 6rem 0;
+            background: rgba(26, 41, 66, 0.3);
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 3rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--gradient-accent);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background: var(--secondary);
+            border-radius: 12px;
+            border: 1px solid rgba(0, 217, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .timeline-item:hover {
+            border-color: var(--accent);
+            transform: translateX(10px);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -3.5rem;
+            top: 2rem;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: var(--accent);
+            border: 3px solid var(--primary);
+        }
+
+        .job-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .company {
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .duration {
+            color: var(--text-dim);
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            font-family: 'Courier Prime', monospace;
+        }
+
+        .job-highlights {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .job-highlights li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-dim);
+            line-height: 1.7;
+        }
+
+        .job-highlights li::before {
+            content: '▹';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            padding: 6rem 0;
+            text-align: center;
+        }
+
+        .contact-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-link {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 1.5rem;
+            border: 1px solid rgba(0, 217, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .contact-link:hover {
+            background: var(--accent);
+            color: var(--primary);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 217, 255, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            padding: 2rem 0;
+            text-align: center;
+            border-top: 1px solid rgba(0, 217, 255, 0.1);
+            color: var(--text-dim);
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .hero-text h1 {
+                font-size: 3rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .project-card {
+                grid-template-columns: 1fr;
+            }
+
+            .project-visual {
+                min-height: 250px;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .timeline {
+                padding-left: 2rem;
+            }
+        }
+
+        /* Scroll Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+            opacity: 0;
+        }
+
+        .fade-in-up:nth-child(1) { animation-delay: 0.1s; }
+        .fade-in-up:nth-child(2) { animation-delay: 0.2s; }
+        .fade-in-up:nth-child(3) { animation-delay: 0.3s; }
+        .fade-in-up:nth-child(4) { animation-delay: 0.4s; }
+    </style>
+</head>
+<body>
+    <div class="bg-animation"></div>
+
+    <header>
+        <nav class="container">
+            <div class="logo">PA.</div>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero" id="about">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-text">
+                        <h1 class="fade-in-up">
+                            Hi, I'm <span class="gradient-text">Prashant</span>
+                        </h1>
+                        <p class="subtitle fade-in-up">AI Prompt Specialist & LLM Engineer</p>
+                        <p class="description fade-in-up">
+                            I design, test, and validate prompts for production AI systems. With 3+ years of experience at IndiaMART, 
+                            I transform fuzzy business requirements into precise, repeatable prompts that deliver consistent LLM outputs.
+                        </p>
+                        <div class="cta-buttons fade-in-up">
+                            <a href="#projects" class="btn btn-primary">View Projects →</a>
+                            <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+                        </div>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-card fade-in-up">
+                            <div class="stat-number">3+</div>
+                            <div class="stat-label">Years Experience</div>
+                        </div>
+                        <div class="stat-card fade-in-up">
+                            <div class="stat-number">85%</div>
+                            <div class="stat-label">Automation Achieved</div>
+                        </div>
+                        <div class="stat-card fade-in-up">
+                            <div class="stat-number">70%</div>
+                            <div class="stat-label">Time Reduction</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section class="skills-section" id="skills">
+            <div class="container">
+                <h2 class="section-title">Core Competencies</h2>
+                <p class="section-subtitle">Technical skills and expertise in AI & LLM engineering</p>
+                
+                <div class="skills-grid">
+                    <div class="skill-card">
+                        <div class="skill-icon">🎯</div>
+                        <h3 class="skill-title">Prompt Engineering</h3>
+                        <div class="skill-items">
+                            <span class="skill-tag">Prompt Design</span>
+                            <span class="skill-tag">Structured Output</span>
+                            <span class="skill-tag">Testing & Iteration</span>
+                            <span class="skill-tag">Documentation</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-card">
+                        <div class="skill-icon">🤖</div>
+                        <h3 class="skill-title">LLMs & AI</h3>
+                        <div class="skill-items">
+                            <span class="skill-tag">ChatGPT</span>
+                            <span class="skill-tag">Gemini AI</span>
+                            <span class="skill-tag">Sarvam AI</span>
+                            <span class="skill-tag">LangChain</span>
+                            <span class="skill-tag">RAG Pipelines</span>
+                            <span class="skill-tag">Multi-Agent Systems</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-card">
+                        <div class="skill-icon">✅</div>
+                        <h3 class="skill-title">Quality Assurance</h3>
+                        <div class="skill-items">
+                            <span class="skill-tag">AI Output Validation</span>
+                            <span class="skill-tag">Gap Analysis</span>
+                            <span class="skill-tag">Test Documentation</span>
+                            <span class="skill-tag">QA Collaboration</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-card">
+                        <div class="skill-icon">💻</div>
+                        <h3 class="skill-title">Programming</h3>
+                        <div class="skill-items">
+                            <span class="skill-tag">Python</span>
+                            <span class="skill-tag">Pandas</span>
+                            <span class="skill-tag">NumPy</span>
+                            <span class="skill-tag">SQL</span>
+                            <span class="skill-tag">PostgreSQL</span>
+                            <span class="skill-tag">MySQL</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-card">
+                        <div class="skill-icon">🛠️</div>
+                        <h3 class="skill-title">Tools & Frameworks</h3>
+                        <div class="skill-items">
+                            <span class="skill-tag">Streamlit</span>
+                            <span class="skill-tag">FastAPI</span>
+                            <span class="skill-tag">Git/GitHub</span>
+                            <span class="skill-tag">Jupyter</span>
+                            <span class="skill-tag">Google Sheets</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-card">
+                        <div class="skill-icon">📊</div>
+                        <h3 class="skill-title">Workflow Automation</h3>
+                        <div class="skill-items">
+                            <span class="skill-tag">n8n</span>
+                            <span class="skill-tag">OpenProject API</span>
+                            <span class="skill-tag">Power Query</span>
+                            <span class="skill-tag">Reporting Pipelines</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section class="projects-section" id="projects">
+            <div class="container">
+                <h2 class="section-title">Featured Projects</h2>
+                <p class="section-subtitle">Real-world LLM applications solving complex problems</p>
+                
+                <div class="projects-grid">
+                    <!-- Project 1: RAG Chatbot -->
+                    <div class="project-card">
+                        <div class="project-visual">📚</div>
+                        <div class="project-content">
+                            <div class="project-number">01 / PROJECT</div>
+                            <h3 class="project-title">RAG-Based PDF Chatbot</h3>
+                            <p class="project-description">
+                                Engineered a production-ready Retrieval-Augmented Generation chatbot over complex PDF documents. 
+                                Designed prompt templates for context-grounded Q&A, tuned chunking strategy, and validated LLM 
+                                responses for accuracy and relevance — reducing manual document search time by ~70% and enabling 
+                                non-technical stakeholders to query documents independently.
+                            </p>
+                            <div class="project-tech">
+                                <span class="tech-tag">LangChain</span>
+                                <span class="tech-tag">Gemini AI</span>
+                                <span class="tech-tag">Streamlit</span>
+                                <span class="tech-tag">Vector Retrieval</span>
+                                <span class="tech-tag">Pinecone</span>
+                            </div>
+                            <a href="https://github.com/prashant711998" class="project-link">
+                                View on GitHub →
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Project 2: AI Video Translation -->
+                    <div class="project-card">
+                        <div class="project-visual">🎬</div>
+                        <div class="project-content">
+                            <div class="project-number">02 / PROJECT</div>
+                            <h3 class="project-title">AI Video Translation Pipeline</h3>
+                            <p class="project-description">
+                                Architected an end-to-end multilingual translation system (transcription → translation → TTS) 
+                                with structured, repeatable prompts designed to work reliably across languages. Reduced manual 
+                                intervention by 85% through automated multi-step LLM orchestration with full error handling and 
+                                audio synchronization.
+                            </p>
+                            <div class="project-tech">
+                                <span class="tech-tag">Python</span>
+                                <span class="tech-tag">Sarvam AI</span>
+                                <span class="tech-tag">Gemini API</span>
+                                <span class="tech-tag">Speech Processing</span>
+                                <span class="tech-tag">MoviePy</span>
+                            </div>
+                            <a href="https://github.com/prashant711998" class="project-link">
+                                View on GitHub →
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Project 3: Invoicing Automation -->
+                    <div class="project-card">
+                        <div class="project-visual">📊</div>
+                        <div class="project-content">
+                            <div class="project-number">03 / PROJECT</div>
+                            <h3 class="project-title">Invoicing & Analytics Automation Engine</h3>
+                            <p class="project-description">
+                                Built an automated invoicing and reporting tool tracking billing cycles and producing operational 
+                                summaries — enabling real-time revenue tracking and monthly stakeholder reporting. Features a 
+                                custom GUI built with CustomTkinter for easy data entry and invoice generation with automated 
+                                price adjustments.
+                            </p>
+                            <div class="project-tech">
+                                <span class="tech-tag">Python</span>
+                                <span class="tech-tag">CustomTkinter</span>
+                                <span class="tech-tag">PDF Generation</span>
+                                <span class="tech-tag">Automation Pipelines</span>
+                                <span class="tech-tag">Data Analytics</span>
+                            </div>
+                            <a href="https://github.com/prashant711998" class="project-link">
+                                View on GitHub →
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section class="experience-section" id="experience">
+            <div class="container">
+                <h2 class="section-title">Professional Experience</h2>
+                <p class="section-subtitle">Building AI systems that deliver real business value</p>
+                
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <h3 class="job-title">Senior Executive — AI QA, Prompt Testing & Analytics</h3>
+                        <div class="company">IndiaMART InterMESH Pvt. Ltd.</div>
+                        <div class="duration">May 2022 – Present · Noida, India</div>
+                        <ul class="job-highlights">
+                            <li>Design and execute structured prompt tests for a production multi-agent auditor — iterating prompt phrasings, documenting failure modes and edge cases, and maintaining a repeatable test library tied into the release cycle</li>
+                            <li>Own end-to-end quality validation for a live visual-search platform — monitoring relevance metrics across releases, identifying gap patterns in AI outputs, and collaborating with engineering to apply fixes</li>
+                            <li>Refine prompts based on observed output drift, maintain versioned prompt documentation, and share structured best practices with cross-functional teams to improve consistency</li>
+                            <li>Built an n8n automation workflow integrated with the OpenProject API to automate bug logging and ticket follow-up — eliminating repetitive manual tracking</li>
+                            <li>Replaced ~2 hours/day of manual reporting with scheduled Python + Power Query pipelines that include validation checks</li>
+                        </ul>
+                    </div>
+
+                    <div class="timeline-item">
+                        <h3 class="job-title">Freelance Content QA / Proofreader</h3>
+                        <div class="company">Embibe (Remote)</div>
+                        <div class="duration">Jan 2021 – May 2022</div>
+                        <ul class="job-highlights">
+                            <li>Structured content review and quality assurance for EdTech learning materials at scale</li>
+                            <li>Built strong fundamentals in attention-to-detail, structured review processes, and defect documentation that directly carry into AI output QA today</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="contact-section" id="contact">
+            <div class="container">
+                <div class="contact-content">
+                    <h2 class="section-title">Let's Connect</h2>
+                    <p class="section-subtitle">
+                        Interested in collaborating on AI projects or discussing prompt engineering? 
+                        I'm always open to new opportunities and conversations.
+                    </p>
+                    
+                    <div class="contact-links">
+                        <a href="mailto:prashant711998@gmail.com" class="contact-link" title="Email">
+                            ✉️
+                        </a>
+                        <a href="https://www.linkedin.com/in/-prashant-agrahari/" target="_blank" class="contact-link" title="LinkedIn">
+                            in
+                        </a>
+                        <a href="https://github.com/prashant711998" target="_blank" class="contact-link" title="GitHub">
+                            ⚡
+                        </a>
+                        <a href="tel:+919696785599" class="contact-link" title="Phone">
+                            📱
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Prashant Agrahari. Built with precision and passion for AI.</p>
+        </div>
+    </footer>
+</body>
+</html>
